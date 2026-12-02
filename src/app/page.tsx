@@ -31,6 +31,7 @@ export default function Home() {
   const [week, setWeek] = useState<WeekView | null>(null);
   const [courses, setCourses] = useState<CourseOption[]>([]);
   const [startISO, setStartISO] = useState<string | null>(null);
+  const [refreshTick, setRefreshTick] = useState(0);
   const [banner, setBanner] = useState<string | null>(null);
   const [toasts, setToasts] = useState<Toast[]>([]);
   const [dialog, setDialog] = useState<Dialog>(null);
@@ -55,7 +56,7 @@ export default function Home() {
 
   useEffect(() => {
     load(startISO);
-  }, [load, startISO]);
+  }, [load, startISO, refreshTick]);
 
   const ensureCourses = useCallback(async () => {
     try {
@@ -231,7 +232,7 @@ export default function Home() {
           <button className="btn" onClick={() => shiftWeek(-7)} aria-label="Previous week">
             ‹ Prev
           </button>
-          <button className="btn" onClick={() => setStartISO(null)}>
+          <button className="btn" onClick={() => { setStartISO(null); setRefreshTick((t) => t + 1); }}>
             This week
           </button>
           <button className="btn" onClick={() => shiftWeek(7)} aria-label="Next week">

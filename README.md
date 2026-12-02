@@ -9,6 +9,9 @@ view, and sees assignment progress update immediately.
 
 > Local project for course ISBA2438 (Santa Clara University). Independent coursework tool —
 > not affiliated with or provided by the university. All data stays on your machine.
+>
+> **Disclosure:** this project was built with the AI coding agent **Codex operating Viber**
+> (a VibeCoach CLI assistant); see the [development log](#development-log).
 
 ---
 
@@ -35,7 +38,7 @@ Prerequisites:
 - Node.js 20+ and npm (only needed for local Prisma/seed commands outside Docker)
 
 ```bash
-git clone <this-repo-url> student-assignment-tracker
+git clone https://github.com/jchen33-10086/final.git student-assignment-tracker
 cd student-assignment-tracker
 
 # start everything (first build takes a few minutes)
@@ -221,10 +224,17 @@ Factual log of how this project was built (all work local; nothing published).
   details dialog, task check-off with optimistic progress, week navigation), empty/error/
   success states, and a create-only seed so restarts preserve user edits. Verified with a
   12-case API round-trip test (all passing) and a restart-with-volume persistence test.
-- **2026-12-01 — Documentation and recording.** README (this file), MIT license, a scripted
-  real-browser demonstration recording (kept outside the repository) covering both
+- **2026-12-01 — Documentation and recording.** README (this file), MIT license, and a
+  scripted real-browser demonstration recording (kept outside the repository) covering both
   workflows, validation, reload persistence, container restart persistence, and the
   demonstrated commit SHA.
+- **2026-12-01 — Publication.** With user authorization, the reviewed code, docs, license
+  and this development log were published to the new public repository
+  `jchen33-10086/final` (created via the GitHub API; authenticated with the local macOS
+  keychain credential, never displayed). The exact pushed SHA is verified anonymously via
+  `git ls-remote`. Fresh-checkout instructions above were validated by cloning the published
+  repository into an isolated Compose project (separate project name, ports 3101/5533)
+  before the final recording.
 
 ## License
 
